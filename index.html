@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Compila il modulo per preparare una richiesta di prenotazione."
+    />
+    <title>Prenota una camera</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #23332d;
+        background: #f3f5f1;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 48px 20px;
+        background:
+          radial-gradient(ellipse at 85% 10%, #dce8df 0, transparent 35%),
+          #f3f5f1;
+      }
+
+      main {
+        width: min(100%, 720px);
+        margin: 0 auto;
+      }
+
+      .booking-card {
+        overflow: hidden;
+        border: 1px solid #e1e7e2;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 18px 50px rgb(35 51 45 / 9%);
+      }
+
+      header {
+        padding: 34px 38px 28px;
+        color: #fff;
+        background: #285d48;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: #d7eadc;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.7rem, 5vw, 2.25rem);
+      }
+
+      header p:last-child {
+        margin: 10px 0 0;
+        color: #e4efe7;
+        line-height: 1.5;
+      }
+
+      form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        padding: 32px 38px 36px;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      .field-full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 12px;
+        border: 1px solid #cbd6ce;
+        border-radius: 8px;
+        background: #fff;
+        color: inherit;
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 94px;
+        resize: vertical;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: #347758;
+        outline: 3px solid rgb(52 119 88 / 16%);
+      }
+
+      button {
+        grid-column: 1 / -1;
+        min-height: 48px;
+        border: 0;
+        border-radius: 8px;
+        background: #285d48;
+        color: #fff;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+      }
+
+      button:hover {
+        background: #1e4937;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #8bb99c;
+        outline-offset: 3px;
+      }
+
+      #form-message {
+        grid-column: 1 / -1;
+        margin: 0;
+        color: #285d48;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 560px) {
+        body {
+          padding: 20px 12px;
+        }
+
+        header,
+        form {
+          padding-right: 22px;
+          padding-left: 22px;
+        }
+
+        form {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .field-full,
+        button,
+        #form-message {
+          grid-column: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="booking-card" aria-labelledby="page-title">
+        <header>
+          <p class="eyebrow">Il tuo soggiorno</p>
+          <h1 id="page-title">Prenota una camera</h1>
+          <p>Inserisci i dettagli del soggiorno e le tue informazioni.</p>
+        </header>
+
+        <form id="booking-form">
+          <div class="field field-full">
+            <label for="full-name">Nome e cognome</label>
+            <input id="full-name" name="fullName" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="phone">Telefono</label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              placeholder="Facoltativo"
+            />
+          </div>
+
+          <div class="field">
+            <label for="check-in">Data di arrivo</label>
+            <input id="check-in" name="checkIn" type="date" required />
+          </div>
+
+          <div class="field">
+            <label for="check-out">Data di partenza</label>
+            <input id="check-out" name="checkOut" type="date" required />
+          </div>
+
+          <div class="field">
+            <label for="guests">Numero di ospiti</label>
+            <select id="guests" name="guests" required>
+              <option value="1">1 ospite</option>
+              <option value="2" selected>2 ospiti</option>
+              <option value="3">3 ospiti</option>
+              <option value="4">4 ospiti</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="room">Tipologia di camera</label>
+            <select id="room" name="room" required>
+              <option value="singola">Singola</option>
+              <option value="doppia" selected>Doppia</option>
+              <option value="suite">Suite</option>
+            </select>
+          </div>
+
+          <div class="field field-full">
+            <label for="notes">Richieste particolari</label>
+            <textarea
+              id="notes"
+              name="notes"
+              placeholder="Aggiungi eventuali preferenze (facoltativo)"
+            ></textarea>
+          </div>
+
+          <button type="submit">Prepara la richiesta</button>
+          <p id="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      const form = document.querySelector("#booking-form");
+      const checkIn = document.querySelector("#check-in");
+      const checkOut = document.querySelector("#check-out");
+      const message = document.querySelector("#form-message");
+
+      const formatLocalDate = (date) =>
+        [
+          date.getFullYear(),
+          String(date.getMonth() + 1).padStart(2, "0"),
+          String(date.getDate()).padStart(2, "0"),
+        ].join("-");
+
+      const today = new Date();
+      checkIn.min = formatLocalDate(today);
+      checkOut.min = checkIn.min;
+
+      checkIn.addEventListener("change", () => {
+        if (checkIn.value) {
+          const earliestCheckOut = new Date(`${checkIn.value}T00:00:00`);
+          earliestCheckOut.setDate(earliestCheckOut.getDate() + 1);
+          checkOut.min = formatLocalDate(earliestCheckOut);
+        } else {
+          checkOut.min = checkIn.min;
+        }
+
+        if (checkOut.value && checkOut.value < checkOut.min) {
+          checkOut.value = "";
+        }
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        message.textContent =
+          "Modulo compilato. L'invio online non è ancora attivo: collega il form a un servizio di prenotazione per ricevere le richieste.";
+      });
+    </script>
+  </body>
+</html>
